@@ -6,6 +6,8 @@ import java.util.Set;
 @Entity
 @Table(name = "categoria")
 public class Categoria {
+    private Categoria categoria;
+
     public Long getId() {
         return id;
     }
@@ -40,6 +42,14 @@ public class Categoria {
 
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
     private Set<Lembrete>lembretes;
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 }
 
 

@@ -3,17 +3,16 @@ package com.senac.projeto1.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
 
 @Entity
 @Table(name = "usuario")
 public class Usuario {
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "usuario_id")
-    private int id;
+    private Long id;
 
     @Column(name = "usuario_nome")
     private String nome;
@@ -25,19 +24,19 @@ public class Usuario {
     private String senha;
 
     @Column(name = "usuario_data_criacao")
-    private LocalDateTime datacriacao;
+    private LocalDateTime dataCriacao;
 
     @Column(name = "usuario_status")
-    private int status;
+    private Integer status;
 
     @OneToMany(mappedBy = "usuario")
-    private Set<Lembrete> lembretes;
+    private List<Lembrete> lembretes;
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -57,36 +56,27 @@ public class Usuario {
         this.email = email;
     }
 
-    public String getSenha() {
-        return senha;
+    public LocalDateTime getDataCriacao() {
+        return dataCriacao;
+    }
+
+    public void setDataCriacao(LocalDateTime dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
     }
 
     public void setSenha(String senha) {
         this.senha = senha;
     }
 
-    public LocalDateTime getDatacriacao() {
-        return datacriacao;
-    }
-
-    public void setDatacriacao(LocalDateTime datacriacao) {
-        this.datacriacao = datacriacao;
-    }
-
-    public int getStatus() {
-        return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
-    }
-
-    public Set<Lembrete> getLembretes() {
-        return lembretes;
-    }
-
-    public void setLembretes(Set<Lembrete> lembretes) {
-        this.lembretes = lembretes;
+    public String getSenha() {
+        return senha;
     }
 }
-

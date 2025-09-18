@@ -5,58 +5,53 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "notificacao")
+
 public class Notificacao {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_notificacao")
-    private int id;
-
+    @Column(name = "notificacao_id")
+    private Long id;
 
     @Column(name = "notificacao_status_enviado_em")
-    private LocalDateTime enviadaEm;
+    private LocalDateTime statusEnviadoEm;
 
-    @Column( name = "notificacao_status_envio")
-    private int status;
+    @Column(name = "notificacao_status_envio")
+    private int statusEnvio;
 
-    public int getId() {
+    @ManyToOne
+    @JoinColumn(name = "lembrete_id", nullable = false)
+    private Categoria lembrete;
+
+    public LocalDateTime getStatusEnviadoEm() {
+        return statusEnviadoEm;
+    }
+
+    public void setStatusEnviadoEm(LocalDateTime statusEnviadoEm) {
+        this.statusEnviadoEm = statusEnviadoEm;
+    }
+
+    public int getStatusEnvio() {
+        return statusEnvio;
+    }
+
+    public void setStatusEnvio(int statusEnvio) {
+        this.statusEnvio = statusEnvio;
+    }
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public LocalDateTime getEnviadaEm() {
-        return enviadaEm;
+    public Categoria getLembrete() {
+        return lembrete.getCategoria();
     }
 
-    public void setEnviadaEm(LocalDateTime enviadaEm) {
-        this.enviadaEm = enviadaEm;
-    }
-
-    public int getStatus() {
-        return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
-    }
-
-    public Lembrete getLembrete() {
-        return lembrete;
-    }
-
-    public void setLembrete(Lembrete lembrete) {
+    public void setLembrete(Categoria lembrete) {
         this.lembrete = lembrete;
     }
-
-    /*
-        enum perguntar pro jonny como faz com enum
-         */
-    @ManyToOne
-    @JoinColumn(name = "id_lembrete")
-    private Lembrete lembrete;
-
 }
-

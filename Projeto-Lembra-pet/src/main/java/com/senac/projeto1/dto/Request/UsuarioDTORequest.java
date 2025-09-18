@@ -1,11 +1,10 @@
 package com.senac.projeto1.dto.Request;
 
+
 public class UsuarioDTORequest {
     private String nome;
     private String email;
     private String senha;
-
-    // Getters e Setters
 
     public String getNome() {
         return nome;
